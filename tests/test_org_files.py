@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -68,10 +69,28 @@ def test_issue_forms_are_valid() -> None:
 
 
 def test_the_profile_lists_only_public_projects() -> None:
+    """A project appears on the organization page, in both languages, once it is public."""
     profile = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
+    english, french = profile.split("## Version française")
 
-    for private in ("edge-smith", "waymark", "willproof-runtime"):
+    for public in ("declic-ia", "edge-smith"):
+        link = f"[**{public}**](https://github.com/willproof-labs/{public})"
+        assert link in english, public
+        assert link in french, public
+    for private in ("waymark", "willproof-runtime"):
         assert private not in profile
+
+
+def test_the_licence_file_is_the_one_declared_in_pyproject() -> None:
+    """The repository is public: it needs the text of the licence it declares."""
+    text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+    assert (
+        tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["license"]
+        == "Apache-2.0"
+    )
+    assert "Apache License" in text
+    assert "Version 2.0, January 2004" in text
 
 
 # --- workflows ----------------------------------------------------------------------------
