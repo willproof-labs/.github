@@ -40,6 +40,8 @@ Each project is an independent product with its own backlog and rhythm; several 
 designed to complement each other. Projects appear here once they are public.
 
 - [**declic-ia**](https://github.com/willproof-labs/declic-ia): AI-native training showcase.
+- [**edge-smith**](https://github.com/willproof-labs/edge-smith): find the best small AI
+  model your devices can really run, measured on your own hardware.
 
 ## How we work
 
@@ -97,6 +99,9 @@ plusieurs sont conçus pour se compléter. Les projets apparaissent ici une fois
 
 - [**declic-ia**](https://github.com/willproof-labs/declic-ia) : vitrine de formation
   pensée pour l'IA.
+- [**edge-smith**](https://github.com/willproof-labs/edge-smith) : trouver le meilleur
+  petit modèle d'IA que vos appareils peuvent vraiment faire tourner, mesuré sur votre
+  propre matériel.
 
 ### Notre façon de travailler
 
